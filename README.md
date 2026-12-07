@@ -34,14 +34,14 @@ Latest tag: `v0.0.2` (program with a window, server and frontend; the main view 
 
 ## Part of FreeSynergy
 
-Activities belongs to the project-management suite, and to anyone who wants to remember. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
+Activities belongs to the project-management suite, and to anyone who wants to remember. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
 
 
 ## For developers
 
 - Workspace crates: `fs-activities-core` (core, no GUI), `fs-activities-hub` (reads activities from the hub; not built in 0.0.2, see above), `fs-activities-server` (the contract over a local socket), `fs-activities-client` (the contract as a client), `fs-activities-simple` (the frontend `simple`, a process of its own, depends only on the client and fs-components), `fs-activities-bin` (the command `fs-activities`: starter and `serve`).
 - Engine and frontend are separate processes (ADR 0021, 0094 draft); the manifest of the frontend is `packaging/frontends/simple.metainfo.xml`.
-- The contract is `history.capnp` in [fs-interfaces](https://github.com/FreeSynergy/fs-interfaces) (draft). Activities owns it; the capability key stays `history` (ADR 0087).
+- The contract is `history.capnp` in [fs-interfaces](https://github.com/FreeSynergy-Net/fs-kernel-interfaces) (draft). Activities owns it; the capability key stays `history` (ADR 0087).
 - Build and test: `cargo build --workspace` and `cargo test --workspace` (the window crates need the system libraries of Blinc; the tests do not open a window).
 - Design and decisions: [DESIGN.md](DESIGN.md).
 - Licence: MIT OR Apache-2.0.
