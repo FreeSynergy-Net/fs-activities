@@ -1,6 +1,6 @@
 # Changelog
 
-Version = tag; all crates of the workspace carry the same version.
+Version = tag.
 
 ## Unreleased (the next version is 0.3.0)
 
