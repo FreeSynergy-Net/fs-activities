@@ -1,0 +1,15 @@
+# Blueprint of fs-activities (schema 2, ADR 0099). A description-only program: it holds no code. The history it will show is the activity log
+# and the versions of the object host; the forms and the module that serves the feed to a window are an open card (CHECKLIST.md).
+schema = 2
+
+[program]
+name = "activities"
+version = "0.3.0"
+skeleton = "0.1.0"
+capability = "activities"
+categories = ["Utility"]
+# Standard icon name (freedesktop Icon Naming Specification); an own FreeSynergy icon does not exist yet.
+icon = "document-open-recent"
+starter_min = "0.7.0"
+summary = { en = "What happened in your objects", de = "Was in deinen Objekten geschah" }
+description = { en = "A timeline of your own work and the versions of a record, read from the activity log of the object host. Nothing is watched outside it. No window exists yet: this package only holds the description.", de = "Eine Zeitleiste deiner eigenen Arbeit und die Versionen eines Eintrags, gelesen aus dem Aktivitätslog des Objekt-Hosts. Nichts außerhalb davon wird beobachtet. Es gibt noch kein Fenster: dieses Paket enthält nur die Beschreibung." }
