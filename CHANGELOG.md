@@ -2,6 +2,11 @@
 
 Version = tag; all crates of the workspace carry the same version.
 
+## Unreleased (the next version is 0.3.0)
+
+- Changed (breaking, AI help, Claude Sonnet 5.5): the program becomes a description-only repo (rule: a program repo holds no Rust). ALL code is deleted (the crates `fs-activities-core`, `-client`, `-hub`, `-server`, `-bin`, the contract `history.capnp` use and the window); nothing is moved and nothing is kept usable. The history of a person is the activity log and the versions of the object host (`fs-core-objects-host`: the feed of one container by cursor, the before-image of every change); what a function of the old code is still needed (digest of runs, forget with tombstones, the activity source observer) is built in its proper home when a cut asks for it (cards in `CHECKLIST.md`).
+- The old packages `fs-activities`, `fs-activities-simple` (versions up to 0.2.0) are OBSOLETE: the new package replaces them (Obsoletes) and says so in its release notes. The last state with code is the commit named in `README.md`.
+
 ## 0.0.2
 
 ### English

@@ -1,4 +1,5 @@
-# Release of FreeSynergy Activities on a version tag (fs-release caller, pinned).
+# Release of the data package fs-activities on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-activities` (kind data, built from the description files).
+# No binary, no Cargo package: the program is data (forms/) plus the module named in scaffold.toml, which installs the command.
 name: release
 on:
   push: { tags: ["v*"] }
@@ -10,17 +11,13 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d4eb70c626d126e06057d2fd66dd697a3b1e840e
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@2ff17c21adf354ac23662e4b6a489804379263de
     with:
-      # `fs-activities` holds the server (`fs-activities serve`) and the starter; `fs-activities-simple` is the frontend process.
-      binaries: fs-activities,fs-activities-simple
-      cargo-package: fs-activities-bin
-      ignore-binaries: fs-activities-server
+      kind: data
       name: fs-activities
-      kind: app
-      app-id: net.freesynergy.Activities
+      binaries: ""
       macos: false
-      windows-targets: ""   # Linux only for now: Unix sockets and Unix paths (Windows and macOS follow)
+      windows-targets: "x86_64"
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
