@@ -1,0 +1,136 @@
+# forms description of the frontend "activities-timeline": what you did in your objects, newest first, as a table.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 31.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-tasks/forms/T1-task-list.toml.
+# Source = the module activities (fs-module-activities): its one kind `activity` has no table; the object host answers `list` with the feed of the person (word person_feed), the
+# sight decided in the host query. Read only: no command, no menu command. The fields are the fields of the kind: at (milliseconds), verb, of_record.
+# Words are text objects in texts/ (en, de). Icon names are in the comments of texts/en.mf2, never files.
+# NOT yet: filters by kind, the versions of one record (the set records.versions of the record's own module), the digest of a run (a host word).
+schema = 4
+kind = "frontend"
+id = "activities-timeline"
+extends = "net.freesynergy.Activities"
+exec = "fs-forms-run"
+title = "activities-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "activities@>=0.1.0, <0.2.0"
+
+# Source 1: the timeline (one row per entry: when, what happened, the record).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "activities@>=0.1.0, <0.2.0"
+type = "Activity"
+scope = "rows"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-view"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "view"
+label = "view-timeline"
+view = "timeline"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:timeline"
+page = "timeline"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:timeline/main"
+at = "main"
+block = "table"
+source = 1
+
+[[page.place]]
+elem = "block:timeline/empty"
+at = "empty"
+block = "empty-state"
+title = "activities-empty-title"
+text = "activities-empty-text"
+
+[[page.place]]
+elem = "block:timeline/partial"
+at = "partial"
+block = "partial-notice"
+
+[[view]]
+elem = "view:timeline"
+view = "table"
+
+[sample]
+seed = 11
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[message]]
+elem = "message:activities-title/de"
+key = "activities-title"
+lang = "de"
+text = "FreeSynergy Aktivitäten"
+
+[[message]]
+elem = "message:activities-title/en"
+key = "activities-title"
+lang = "en"
+text = "FreeSynergy Activities"
+
+[[message]]
+elem = "message:menu-view/de"
+key = "menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:menu-view/en"
+key = "menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:view-timeline/de"
+key = "view-timeline"
+lang = "de"
+text = "Zeitleiste"
+
+[[message]]
+elem = "message:view-timeline/en"
+key = "view-timeline"
+lang = "en"
+text = "Timeline"
+
+[[message]]
+elem = "message:activities-empty-title/de"
+key = "activities-empty-title"
+lang = "de"
+text = "Noch nichts geschehen"
+
+[[message]]
+elem = "message:activities-empty-title/en"
+key = "activities-empty-title"
+lang = "en"
+text = "Nothing has happened yet"
+
+[[message]]
+elem = "message:activities-empty-text/de"
+key = "activities-empty-text"
+lang = "de"
+text = "Was du in deinen Objekten tust, erscheint hier."
+
+[[message]]
+elem = "message:activities-empty-text/en"
+key = "activities-empty-text"
+lang = "en"
+text = "What you do in your objects shows up here."

@@ -1,0 +1,7 @@
+# Words of the activities program (Unicode MessageFormat 2), one entry per key used in forms/. Source of truth; `fs-release pack-texts` packs it.
+# Icon names (freedesktop): document-open-recent (the program). No icon files here.
+activities-title = FreeSynergy Activities
+menu-view = View
+view-timeline = Timeline
+activities-empty-title = Nothing has happened yet
+activities-empty-text = What you do in your objects shows up here.
