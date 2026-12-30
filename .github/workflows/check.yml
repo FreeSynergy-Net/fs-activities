@@ -21,6 +21,6 @@ concurrency:
 # The pin is the value `[ci] release` of the manifest (mandatory): a full commit SHA of fs-release whose check.yml has the data mode and whose tool reads this manifest (never a tag, never @main).
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@2ff17c21adf354ac23662e4b6a489804379263de
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@f40a552bbc3069c587d1866bb2b0dd122070e0cc
     with:
       blueprint: warn
