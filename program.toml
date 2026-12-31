@@ -1,0 +1,20 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-activities (format fsp/1, read by fs-format-fsp `parse_program`): the program, the modules it needs and its frontend.
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator.
+
+[program]
+name = "activities"
+version = "0.1.0"
+title = "activities-title"
+icon = "timeline"
+
+[[module]]
+name = "activities"
+requires = ">=0.1.0, <0.2.0"
+
+[[frontend]]
+name = "activities-timeline"
+description = "forms/activities.toml"
+start = true
