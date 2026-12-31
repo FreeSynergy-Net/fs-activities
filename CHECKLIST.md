@@ -5,3 +5,4 @@
 - [ ] 30.12. The old crates were published as `fs-activities*` (versions up to 0.2.0): the release notes of the first new version name the old packages as obsolete; check that the registry has no entry that a consumer still names (none known).
 - [ ] 30.12. The CI callers (`check.yml`, `release.yml`) are copied from `fs-capture` (no windows caller: Linux only, no binary): move them to ONE current tool sha in the pin round before the first push.
 - [ ] 31.12. Define once: every word stands in `texts/*.mf2` AND in the `[[message]]` tables of the form (as in fs-tasks T1); keep ONE place (the texts) when the forms reader takes text references only (family-wide card).
+- [ ] 31.12. Release card: the repo has no release.yml (the old one was built from the removed scaffold); the release workflow comes with the package build of fs-ci (`fs-ci package`) when the program has its first tag; until then a v* tag releases nothing.
