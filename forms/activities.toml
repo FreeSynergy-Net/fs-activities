@@ -4,11 +4,9 @@
 # sight decided in the host query. Read only: no command, no menu command. The fields are the fields of the kind (all text in the sheet): at (the time in milliseconds written as digits), verb, of_record.
 # Words are text objects in texts/ (en, de). Icon names are in the comments of texts/en.mf2, never files.
 # NOT yet: filters by kind, the versions of one record (the set records.versions of the record's own module), the digest of a run (a host word).
-schema = 4
-kind = "frontend"
-id = "activities-timeline"
+format = "fsf/1"
+name = "activities-timeline"
 extends = "net.freesynergy.Activities"
-exec = "fs-forms-run"
 title = "activities-title"
 style = "default"
 
